@@ -55,21 +55,80 @@ The library operates in three stages, leveraging an installed LibreOffice / Open
 
 ## 📦 Установка (Installation)
 
-**Maven**
+Эта библиотека опубликована в GitHub Packages. Для подключения зависимости требуется предварительная настройка.
+
+This library is published to GitHub Packages. Some initial setup is required to use it as a dependency.
+
+**Для пользователей Maven / For Maven Users**
+1. Настройка аутентификации / Authentication Setup
+
+Вам понадобится персональный токен доступа (classic) с правом (scope) `read:packages`. Добавьте в ваш глобальный файл `~/.m2/settings.xml` данные для аутентификации. Если у вас нет этого файла, создайте его.
+
+You will need a personal access token (classic) with the `read:packages` scope. Add your authentication details to your global `~/.m2/settings.xml` file. If this file doesn't exist, create it.
 ```xml
-<dependency>
-    <groupId>ru.dan.lib</groupId>
-    <artifactId>excel-to-pdf</artifactId>
-    <version>1.0.0</version>
-</dependency>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                              https://maven.apache.org/xsd/settings-1.0.0.xsd">
+    <servers>
+        <server>
+            <id>github</id>
+            <username>ВАШЕ_ИМЯ_ПОЛЬЗОВАТЕЛЯ_GITHUB / YOUR_GITHUB_USERNAME</username>
+            <password>ВАШ_ПЕРСОНАЛЬНЫЙ_ТОКЕН / YOUR_PERSONAL_ACCESS_TOKEN</password>
+        </server>
+    </servers>
+</settings>
+```
+2. Подключение зависимости / Add the Dependency
+
+Добавьте репозиторий и саму зависимость в `pom.xml` вашего проекта.
+
+Add the repository and the dependency itself to your project's `pom.xml`.
+
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <name>GitHub danilasaikin Apache Maven Packages</name>
+        <url>https://maven.pkg.github.com/danilasaikin/excel-to-pdf-converter</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>ru.dan.lib</groupId>
+        <artifactId>excel-to-pdf</artifactId>
+        <version>1.0.0</version>
+    </dependency>
+</dependencies>
 ```
 
 
 **Gradle**
-```groovy
-implementation 'ru.dan.lib:excel-to-pdf:1.0.0'
+1. Настройка аутентификации / Authentication Setup`~/.gradle/gradle.properties`
+```properties
+# В файле ~/.gradle/gradle.properties
+gpr.user=ВАШЕ_ИМЯ_GITHUB/YOUR_NAME_GITHUB
+gpr.key=ВАШ_ТОКЕН/YOUR_TOKEN
 ```
+2. Подключение зависимости / Add the Dependency`build.gradle`
+```groovy
+repositories {
+    mavenCentral()
+    maven {
+        name = "GitHubPackages"
+        url = uri("https://maven.pkg.github.com/danilasaikin/excel-to-pdf-converter")
+        credentials {
+            username = project.findProperty("gpr.user") ?: System.getenv("GPR_USER")
+            password = project.findProperty("gpr.key") ?: System.getenv("GPR_KEY")
+        }
+    }
+}
 
+dependencies {
+    implementation 'ru.dan.lib:excel-to-pdf:1.0.0'
+}
+```
 ---
 
 ## 💡 Примеры использования (Usage Examples)
